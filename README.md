@@ -2,7 +2,7 @@
 
 **Ly** is a personal AI assistant I designed, built and run in production for my own daily life. I talk to it on Telegram by text, voice, photo or PDF, and it organizes my tasks, money, email and calendar, reminds me of things at the right time, and answers complex questions using several AI models.
 
-It runs **17 n8n workflows** on a self-hosted Linux VPS (Docker + Caddy) and has been in daily use since 2026.
+It runs **15 n8n workflows** on a self-hosted Linux VPS (Docker + Caddy) and has been in daily use since 2026.
 
 > This is a **showcase repository**: it explains the architecture and includes selected pieces of real code. The full project is private because it handles personal data (finances, email, memory), and no keys, IDs or personal data are published here.
 
@@ -18,7 +18,7 @@ It runs **17 n8n workflows** on a self-hosted Linux VPS (Docker + Caddy) and has
 | **Calendar** | Creates, moves, deletes and repeats Google Calendar events (RRULE); reads the day's agenda from iCal, including recurring and moved events. |
 | **Email** | Reads 5 Gmail accounts, summarizes what matters, creates tasks from emails that need action and writes **drafts only** (it never sends on its own). |
 | **Money** | Reads bank notification emails over IMAP, logs expenses and income, detects transfers between my own accounts and builds a debt-payment plan twice a month. |
-| **Daily rhythm** | 7am brief, 10am sweep, midday check-in, 5pm nudge, 9pm close, weekly review with time blocks on Sunday. A *focus mode* silences the non-urgent ones. |
+| **Daily rhythm** | 7am brief, 1pm check-in with buttons, 9pm close, weekly review with time blocks on Sunday. A *focus mode* silences the non-urgent ones. |
 | **Reminders** | Tasks with a time get a Telegram reminder 5 minutes before. |
 | **Deep questions** | A small **multi-agent** setup: Claude Opus splits the question into sub-tasks, DeepSeek "workers" research each one using my data, and Opus writes the final answer. Monthly caps keep the cost under control. |
 | **Web search** | Claude Haiku with web search, also with a monthly cap. |
@@ -33,7 +33,7 @@ It runs **17 n8n workflows** on a self-hosted Linux VPS (Docker + Caddy) and has
             Telegram (text · voice · photo · PDF)
                           │
                           ▼
-      ┌──────────────── n8n (17 workflows) ────────────────┐
+      ┌──────────────── n8n (15 workflows) ────────────────┐
       │                                                     │
       │  Whisper (Groq) ── speech to text                   │
       │  DeepSeek ──────── understands and classifies       │
@@ -88,13 +88,13 @@ n8n · JavaScript / Node.js · Python · Telegram Bot API · Notion API · Googl
 
 **Ly** es un asistente personal con IA que diseñé, construí y uso a diario. Le hablo por Telegram con texto, notas de voz, fotos o PDF, y organiza mis tareas, plata, correo y agenda, me recuerda las cosas a tiempo y responde preguntas complejas combinando varios modelos de IA.
 
-Corre **17 flujos de n8n** en un VPS Linux propio con Docker y Caddy.
+Corre **15 flujos de n8n** en un VPS Linux propio con Docker y Caddy.
 
 **Qué hace:**
 - Captura tareas, gastos, ingresos y notas desde texto, voz, fotos y PDF, y las guarda en Notion.
 - Maneja Google Calendar y lee 5 cuentas de Gmail. Solo deja borradores: nunca envía.
 - Registra los gastos a partir de los correos del banco y arma un plan quincenal de deudas.
-- Tiene un ritmo diario: resumen de las 7am, barrido, mediodía, cierre de la noche y repaso del domingo.
+- Tiene un ritmo diario: resumen de las 7am, check-in de la 1pm, cierre de la noche y repaso del domingo.
 - Responde preguntas difíciles con varios agentes: Claude Opus planifica, varios DeepSeek investigan y Opus responde. Todo con topes de costo mensuales.
 - Contesta con notas de voz, avisa cuando algo falla y tiene un vigía del servidor y respaldos diarios.
 
