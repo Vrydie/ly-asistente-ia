@@ -1,0 +1,31 @@
+# Ly on a VPS: n8n only listens on 127.0.0.1 and a reverse proxy (Caddy) publishes it over HTTPS.
+# Isolated from other apps: own volume, no Linux capabilities, no privilege escalation and a RAM cap.
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: always
+    environment:
+      N8N_HOST: n8n.example.com
+      N8N_PROTOCOL: https
+      WEBHOOK_URL: https://n8n.example.com/
+      N8N_PROXY_HOPS: 1
+      GENERIC_TIMEZONE: America/Bogota
+      TZ: America/Bogota
+    ports: ["127.0.0.1:5678:5678"]
+    volumes: [n8n_data:/home/node/.n8n]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+
+  # Ly's voice (Edge TTS): n8n posts {chat, texto} to http://voz:5050 and it sends a Telegram voice note.
+  # No "ports": reachable only from the internal Docker network, never from the internet.
+  voz:
+    build: ../servicios/voz
+    restart: always
+    env_file: ly.env # TELEGRAM_TOKEN (chmod 600, never committed)
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+
+volumes:
+  n8n_data:

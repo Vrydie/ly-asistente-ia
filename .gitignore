@@ -1,0 +1,4 @@
+.env
+*.env
+ly.env
+node_modules/
